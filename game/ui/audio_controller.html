@@ -1,0 +1,242 @@
+<script>
+(() => {
+    /*
+      Persistent browser-side audio controller for Brain Train.
+
+      Responsibilities:
+      - hold onto background music across Streamlit rerenders
+      - unlock browser audio after user interaction
+      - react to explicit event payloads from Python
+      - play one-shot SFX (correct, wrong, click, game over)
+
+      Important:
+      this file should react to explicit payload fields.
+      It should not try to infer game state from visible UI text.
+    */
+
+    const root = window.parent;
+    const payload = __AUDIO_PAYLOAD__;
+
+    if (root.__brainTrainAudioController === undefined) {
+        const controller = {
+            bgAudio: null,
+            bgSrc: "",
+            goAudio: null,
+            ctx: undefined,
+
+            lastEventSeq: -1,
+            lastMusicCmdSeq: -1,
+            lastUnlockSeq: -1,
+
+            pendingResume: false,
+            unlocked: false,
+            payload: null,
+
+            ensureBg(src) {
+                if (src === "") return null;
+
+                if (this.bgAudio === null || this.bgSrc !== src) {
+                    const wasPlaying =
+                        this.bgAudio !== null && this.bgAudio.paused === false;
+
+                    if (this.bgAudio !== null) {
+                        try { this.bgAudio.pause(); } catch (e) {}
+                    }
+
+                    this.bgAudio = new root.Audio(src);
+                    this.bgAudio.loop = true;
+                    this.bgSrc = src;
+
+                    if (wasPlaying && this.unlocked) {
+                        this.tryPlayBg();
+                    }
+                }
+
+                return this.bgAudio;
+            },
+
+            async unlockAudio() {
+                try {
+                    const Ctx = root.AudioContext || root.webkitAudioContext;
+                    if (Ctx) {
+                        if (this.ctx === undefined) {
+                            this.ctx = new Ctx();
+                        }
+                        if (this.ctx.state === "suspended") {
+                            await this.ctx.resume();
+                        }
+                    }
+
+                    this.unlocked = true;
+
+                    if (this.pendingResume && this.bgAudio !== null) {
+                        this.pendingResume = false;
+                        this.tryPlayBg();
+                    }
+                } catch (e) {}
+            },
+
+            setBgState(src, enabled, volume, autoplayRequest) {
+                const audio = this.ensureBg(src);
+                if (audio === null) return;
+
+                try {
+                    audio.volume = Math.max(0, Math.min(1, volume));
+                } catch (e) {}
+
+                if (enabled === false) {
+                    try { audio.pause(); } catch (e) {}
+                    this.pendingResume = false;
+                    return;
+                }
+
+                if (this.unlocked === false) {
+                    if (autoplayRequest) {
+                        this.pendingResume = true;
+                    }
+                    return;
+                }
+
+                if (enabled && (autoplayRequest || audio.paused)) {
+                    this.tryPlayBg();
+                }
+            },
+
+            tryPlayBg() {
+                if (this.bgAudio === null) return;
+
+                const p = this.bgAudio.play();
+                if (p && typeof p.catch === "function") {
+                    p.catch(() => {
+                        this.pendingResume = true;
+                    });
+                }
+            },
+
+            pauseBg() {
+                if (this.bgAudio === null) return;
+                try { this.bgAudio.pause(); } catch (e) {}
+                this.pendingResume = false;
+            },
+
+            playOneShot(src, volume) {
+                if (src === "" || this.unlocked === false) return;
+
+                try {
+                    const a = new root.Audio(src);
+                    a.volume = Math.max(0, Math.min(1, volume));
+                    const p = a.play();
+
+                    if (p && typeof p.catch === "function") {
+                        p.catch(() => {});
+                    }
+                } catch (e) {}
+            },
+
+            playGameOver(src, volume) {
+                if (src === "" || this.unlocked === false) return;
+
+                try {
+                    if (this.goAudio !== null) {
+                        try { this.goAudio.pause(); } catch (e) {}
+                    }
+
+                    const a = new root.Audio(src);
+                    this.goAudio = a;
+                    a.volume = Math.max(0, Math.min(1, volume));
+
+                    if (this.bgAudio !== null) {
+                        try { this.bgAudio.pause(); } catch (e) {}
+                    }
+
+                    const p = a.play();
+                    if (p && typeof p.catch === "function") {
+                        p.catch(() => {});
+                    }
+                } catch (e) {}
+            },
+        };
+
+        root.__brainTrainAudioController = controller;
+
+        /*
+          Global click listener:
+          - unlock audio on first interaction
+          - optionally play click SFX for ordinary buttons
+          - skip "submit" buttons so those do not double-sound in weird ways
+        */
+        root.document.addEventListener("mousedown", (e) => {
+            const ctrl = root.__brainTrainAudioController;
+
+            if (ctrl && ctrl.unlocked === false) {
+                ctrl.unlockAudio();
+            }
+
+            let targetEl = e.target;
+            if (targetEl && targetEl.nodeType === 3) {
+                targetEl = targetEl.parentNode;
+            }
+
+            if (!targetEl || !ctrl || !ctrl.payload || !ctrl.payload.click) {
+                return;
+            }
+
+            const validClick =
+                targetEl.closest("button") ||
+                targetEl.closest("div[role='button']") ||
+                targetEl.closest("[data-testid*='stBaseButton']");
+
+            if (!validClick) return;
+
+            const btnText = (validClick.innerText || "").toLowerCase();
+            const isSubmitBtn = btnText.includes("submit");
+
+            if (!isSubmitBtn) {
+                ctrl.playOneShot(ctrl.payload.click, ctrl.payload.sfxVolume);
+            }
+        }, true);
+    }
+
+    const ctrl = root.__brainTrainAudioController;
+    ctrl.payload = payload;
+
+    // Explicit unlock requests from Python.
+    if (ctrl.lastUnlockSeq !== payload.unlockSeq) {
+        ctrl.lastUnlockSeq = payload.unlockSeq;
+        ctrl.unlockAudio();
+    }
+
+    // Handle background music commands.
+    if (ctrl.lastMusicCmdSeq !== payload.musicCmdSeq) {
+        ctrl.lastMusicCmdSeq = payload.musicCmdSeq;
+
+        if (payload.musicEnabled === false) {
+            ctrl.pauseBg();
+        } else {
+            ctrl.setBgState(payload.background, true, payload.musicVolume, true);
+        }
+    } else {
+        ctrl.setBgState(
+            payload.background,
+            payload.musicEnabled,
+            payload.musicVolume,
+            payload.autoplayRequest
+        );
+    }
+
+    // Handle one-shot audio events from Python.
+    if (payload.eventName && ctrl.lastEventSeq !== payload.eventSeq) {
+        ctrl.lastEventSeq = payload.eventSeq;
+
+        if (payload.eventName === "correct") {
+            ctrl.playOneShot(payload.correct, payload.sfxVolume);
+        } else if (payload.eventName === "wrong") {
+            ctrl.playOneShot(payload.wrong, payload.sfxVolume);
+        } else if (payload.eventName === "game_over") {
+            ctrl.playGameOver(payload.game_over, payload.sfxVolume);
+        } else if (payload.eventName === "click") {
+            ctrl.playOneShot(payload.click, payload.sfxVolume);
+        }
+    }
+})();
+</script>

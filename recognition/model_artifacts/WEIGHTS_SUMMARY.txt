@@ -1,0 +1,122 @@
+====================================================================================================
+BRAIN TRAIN WEIGHTS SUMMARY
+====================================================================================================
+created at          : 2026-05-05 20:19:03
+project root        : <PROJECT_ROOT>
+artifact root       : <PROJECT_ROOT>\recognition\model_artifacts
+live summary path   : <PROJECT_ROOT>\recognition\model_artifacts\WEIGHTS_SUMMARY.txt
+archive copy path   : <PROJECT_ROOT>\recognition\model_artifacts\weight_summaries\weights_summary_002_May_05_2026_20-19-03.txt
+
+====================================================================================================
+CURRENT ACTIVE WEIGHTS
+====================================================================================================
+folder exists       : True
+model exists        : True
+scaler exists       : True
+metadata exists     : True
+model type          : LogisticRegression
+feature count       : 64
+target image size   : 8x8
+model path          : recognition\model_artifacts\current\model.joblib
+scaler path         : recognition\model_artifacts\current\scaler.joblib
+metadata path       : recognition\model_artifacts\current\metadata.json
+
+[ metadata summary ]
+experiment_name: compare_full_grid_sane_big_permutation_baseline_sklearn_digits_native_8x8_basic_logistic_regression_aug_off
+run_mode: baseline
+dataset_name: sklearn_digits
+model_type: logistic_regression
+target_image_size: 8
+vocab_mode: basic
+augmentation_enabled: False
+augmentation_mode: None
+validation_accuracy: 0.9722222222222222
+readiness_status: STRONG CONFIG
+report_path: <PROJECT_ROOT>\reports\training_report_Apr_28_2026_21-04-31.txt
+
+====================================================================================================
+BEST PROMOTED WEIGHTS
+====================================================================================================
+folder exists       : True
+model exists        : True
+scaler exists       : True
+metadata exists     : True
+model type          : MLPClassifier
+feature count       : 784
+target image size   : 28x28
+model path          : recognition\model_artifacts\best\model.joblib
+scaler path         : recognition\model_artifacts\best\scaler.joblib
+metadata path       : recognition\model_artifacts\best\metadata.json
+
+[ metadata summary ]
+selected_as_best: True
+selection_rule: highest validation accuracy from focused combined 28x28 MLP grid
+
+best_result:
+  experiment_name: combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off
+  candidate_name: mnist_only_control
+  model_type: mlp
+  target_image_size: 28
+  augmentation_name: aug_off
+  augmentation_enabled: False
+  accuracy: 0.9739285714285715
+  readiness_status: STRONG CONFIG
+  train_seconds: 40.66
+  report_path: <PROJECT_ROOT>\reports\training_report_Apr_30_2026_20-38-02.txt
+
+====================================================================================================
+IMPORTANT KNOWN RESULTS
+====================================================================================================
+These are manually tracked from observed project runs.
+They are included because not every historical best was promoted at the same time.
+
+1. sklearn_digits + SVM + 8x8 + full_permutation
+   accuracy : ≈ 0.9972
+   role     : Highest benchmark score observed; slower/heavier, not necessarily best game behavior.
+
+2. MNIST + MLP + 28x28 + aug_off
+   accuracy : ≈ 0.9739
+   role     : Best practical 28x28 handwriting route observed.
+
+3. sklearn_digits + LogisticRegression + 8x8 + aug_off
+   accuracy : ≈ 0.9722
+   role     : Fast/simple demo candidate; currently useful but can over-favor 4 on crude strokes.
+
+4. MNIST + USPS + sklearn_digits + MLP + 28x28
+   accuracy : ≈ 0.9595
+   role     : Combined dataset experiment; worked but did not beat MNIST-only MLP.
+
+
+====================================================================================================
+LATEST REPORT FILES
+====================================================================================================
+- reports\training_report_May_05_2026_20-19-02.txt
+- reports\training_report_May_05_2026_20-19-02.json
+- reports\combined_digits_28_mlp_grid_results.json
+- reports\combined_digits_28_mlp_grid_results.csv
+- reports\training_report_Apr_30_2026_20-39-45.txt
+- reports\training_report_Apr_30_2026_20-39-45.json
+- reports\training_report_Apr_30_2026_20-39-36.txt
+- reports\training_report_Apr_30_2026_20-39-36.json
+- reports\training_report_Apr_30_2026_20-39-25.txt
+- reports\training_report_Apr_30_2026_20-39-25.json
+- reports\training_report_Apr_30_2026_20-39-00.txt
+- reports\training_report_Apr_30_2026_20-39-00.json
+- reports\training_report_Apr_30_2026_20-38-35.txt
+- reports\training_report_Apr_30_2026_20-38-35.json
+- reports\training_report_Apr_30_2026_20-38-02.txt
+
+====================================================================================================
+NOTES
+====================================================================================================
+current/ is the active model used by the tester and game.
+best/ is the last promoted best model.
+weight_summaries/ stores dated historical snapshots of this summary.
+WEIGHTS_SUMMARY.txt is overwritten every time this utility runs.
+If you manually copy weights into current/ or best/, rerun this utility.
+
+Recommended interpretation:
+- highest benchmark score is not always the best live game model.
+- 8x8 models are fast but can be crude with real handwriting.
+- 28x28 MNIST MLP is the better long-term handwriting direction.
+

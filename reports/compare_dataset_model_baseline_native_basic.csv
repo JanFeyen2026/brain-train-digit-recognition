@@ -1,0 +1,17 @@
+run_mode,dataset_name,model_type,target_image_size,vocab_mode,augmentation_enabled,augmentation_mode,status,accuracy,readiness_status,train_seconds,report_path,error_message
+baseline,sklearn_digits,svm,8,basic,False,random,success,0.9805555555555555,STRONG CONFIG,0.25,<PROJECT_ROOT>\reports\training_report_Apr_27_2026_19-53-06.txt,
+baseline,sklearn_digits,extra_trees,8,basic,False,random,success,0.9805555555555555,STRONG CONFIG,0.4,<PROJECT_ROOT>\reports\training_report_Apr_27_2026_19-53-05.txt,
+baseline,sklearn_digits,logistic_regression,8,basic,False,random,success,0.9722222222222222,STRONG CONFIG,0.06,<PROJECT_ROOT>\reports\training_report_Apr_27_2026_19-53-04.txt,
+baseline,usps,svm,16,basic,False,random,success,0.9715053763440861,STRONG CONFIG,4.32,<PROJECT_ROOT>\reports\training_report_Apr_27_2026_19-53-16.txt,
+baseline,mnist,mlp,28,basic,False,random,success,0.9714285714285714,STRONG CONFIG,38.08,<PROJECT_ROOT>\reports\training_report_Apr_27_2026_19-54-08.txt,
+baseline,mnist,extra_trees,28,basic,False,random,success,0.9712857142857143,STRONG CONFIG,16.4,<PROJECT_ROOT>\reports\training_report_Apr_27_2026_19-54-37.txt,
+baseline,mnist,svm,28,basic,False,random,success,0.9701428571428572,STRONG CONFIG,78034.36,<PROJECT_ROOT>\reports\training_report_Apr_28_2026_17-35-11.txt,
+baseline,sklearn_digits,random_forest,8,basic,False,random,success,0.9694444444444444,STRONG CONFIG,0.43,<PROJECT_ROOT>\reports\training_report_Apr_27_2026_19-53-05.txt,
+baseline,mnist,random_forest,28,basic,False,random,success,0.9687142857142857,STRONG CONFIG,12.46,<PROJECT_ROOT>\reports\training_report_Apr_27_2026_19-54-20.txt,
+baseline,sklearn_digits,mlp,8,basic,False,random,success,0.9666666666666667,STRONG CONFIG,0.21,<PROJECT_ROOT>\reports\training_report_Apr_27_2026_19-53-05.txt,
+baseline,usps,extra_trees,16,basic,False,random,success,0.964516129032258,STRONG CONFIG,0.99,<PROJECT_ROOT>\reports\training_report_Apr_27_2026_19-53-11.txt,
+baseline,usps,mlp,16,basic,False,random,success,0.9629032258064516,STRONG CONFIG,1.7,<PROJECT_ROOT>\reports\training_report_Apr_27_2026_19-53-08.txt,
+baseline,usps,random_forest,16,basic,False,random,success,0.9580645161290322,STRONG CONFIG,2.11,<PROJECT_ROOT>\reports\training_report_Apr_27_2026_19-53-10.txt,
+baseline,usps,logistic_regression,16,basic,False,random,success,0.9456989247311828,STRONG CONFIG,0.83,<PROJECT_ROOT>\reports\training_report_Apr_27_2026_19-53-07.txt,
+baseline,mnist,logistic_regression,28,basic,False,random,success,0.9162857142857143,READY TO CONTINUE,14.16,<PROJECT_ROOT>\reports\training_report_Apr_27_2026_19-53-30.txt,
+

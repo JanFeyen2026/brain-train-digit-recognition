@@ -1,0 +1,31 @@
+{
+    "selected_as_best": true,
+    "selection_rule": "highest validation accuracy from focused combined 28x28 MLP grid",
+    "best_result": {
+        "candidate_name": "mnist_only_control",
+        "datasets": [
+            "mnist"
+        ],
+        "max_samples_per_dataset": null,
+        "target_image_size": 28,
+        "model_type": "mlp",
+        "augmentation_name": "aug_off",
+        "augmentation_enabled": false,
+        "status": "success",
+        "accuracy": 0.9739285714285715,
+        "readiness_status": "STRONG CONFIG",
+        "train_seconds": 40.66,
+        "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_30_2026_20-38-02.txt",
+        "model_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off\\model.joblib",
+        "scaler_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off\\scaler.joblib",
+        "metadata_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off\\metadata.json",
+        "experiment_name": "combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off",
+        "error_message": null
+    },
+    "best_model_path": "<PROJECT_ROOT>\\model_artifacts\\best\\model.joblib",
+    "best_scaler_path": "<PROJECT_ROOT>\\model_artifacts\\best\\scaler.joblib",
+    "best_metadata_path": "<PROJECT_ROOT>\\model_artifacts\\best\\metadata.json",
+    "current_model_path": "<PROJECT_ROOT>\\model_artifacts\\current\\model.joblib",
+    "current_scaler_path": "<PROJECT_ROOT>\\model_artifacts\\current\\scaler.joblib",
+    "current_metadata_path": "<PROJECT_ROOT>\\model_artifacts\\current\\metadata.json"
+}

@@ -1,0 +1,43 @@
+{
+    "best_result": {
+        "experiment_name": "mnist28_fullperm_run_003",
+        "status": "success",
+        "baseline_accuracy": 0.4014285714285714,
+        "baseline_status": "NOT READY",
+        "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_20_2026_03-01-00.txt",
+        "config_summary": {
+            "dataset_name": "mnist",
+            "target_image_size": 28,
+            "vocab_mode": "basic",
+            "augmentation_enabled": true,
+            "augmentation_mode": "full",
+            "augmentation_include_identity": true,
+            "rotation_values": [
+                -10.0,
+                -5.0,
+                0.0,
+                5.0,
+                10.0
+            ],
+            "x_shift_values": [
+                -0.1,
+                0.0,
+                0.1
+            ],
+            "y_shift_values": [
+                -0.1,
+                0.0,
+                0.1
+            ],
+            "scale_values": [
+                0.92,
+                1.0,
+                1.08
+            ],
+            "thickness_values": [
+                0
+            ]
+        },
+        "error_message": null
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "dataset_name": "mnist",
+    "target_image_size": 28,
+    "n_features": 784,
+    "vocab_mode": "basic",
+    "class_labels": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+    ],
+    "model_type": "mlp",
+    "experiment_name": "mnist_28x28_basic_mlp",
+    "augmentation_enabled": false,
+    "augmentation_mode": null,
+    "current_model_path": "<PROJECT_ROOT>\\recognition\\model_artifacts\\current\\model.joblib",
+    "current_scaler_path": "<PROJECT_ROOT>\\recognition\\model_artifacts\\current\\scaler.joblib",
+    "trainer_name": "mnist_trainer",
+    "run_mode": "baseline",
+    "dataset_native_image_size": [
+        28,
+        28
+    ],
+    "validation_accuracy": 0.9732142857142857,
+    "readiness_status": "STRONG CONFIG",
+    "n_train_samples_before_augmentation": 56000,
+    "n_train_samples_after_augmentation": 56000,
+    "n_val_samples": 14000,
+    "report_path": "<PROJECT_ROOT>\\reports\\training_report_May_06_2026_13-50-09.txt"
+}

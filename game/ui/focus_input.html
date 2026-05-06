@@ -1,0 +1,20 @@
+<script>
+(() => {
+    /*
+      Small keyboard-focus helper.
+
+      Streamlit reruns can cause the active text input to lose focus.
+      This script waits briefly, then focuses the most recent text input.
+    */
+
+    // Exact execution stamp: __STAMP__
+    setTimeout(() => {
+        const doc = window.parent.document;
+        const inputs = doc.querySelectorAll('input[type="text"]');
+
+        if (inputs.length > 0) {
+            inputs[inputs.length - 1].focus();
+        }
+    }, 150);
+})();
+</script>

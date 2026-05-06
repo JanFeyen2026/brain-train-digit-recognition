@@ -1,0 +1,130 @@
+# ============================================================
+# Python cache / compiled files
+# ============================================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*$py.class
+
+
+# ============================================================
+# Virtual environments
+# ============================================================
+.venv/
+venv/
+env/
+ENV/
+
+
+# ============================================================
+# Jupyter notebooks
+# ============================================================
+.ipynb_checkpoints/
+
+
+# ============================================================
+# VS Code / editor files
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+
+# ============================================================
+# OS files
+# ============================================================
+.DS_Store
+Thumbs.db
+
+
+# ============================================================
+# Environment / secrets
+# ============================================================
+.env
+.env.*
+!.env.example
+
+
+# ============================================================
+# Logs and temporary files
+# ============================================================
+*.log
+*.tmp
+*.bak
+*.old
+
+
+# ============================================================
+# Python packaging / build artifacts
+# ============================================================
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+
+# ============================================================
+# Test / coverage artifacts
+# ============================================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+
+# ============================================================
+# Streamlit local config/cache
+# ============================================================
+.streamlit/secrets.toml
+
+
+# ============================================================
+# Model history / generated artifacts
+# Keep current/ and best/ if those are required for demo.
+# Ignore generated archives, candidates, backups, and temp runs.
+# ============================================================
+recognition/model_artifacts/archive/
+recognition/model_artifacts/current_backups/
+recognition/model_artifacts/compare_temp/
+recognition/model_artifacts/combined_grid_temp/
+recognition/model_artifacts/candidates/
+recognition/model_artifacts/weight_summaries/
+
+
+# ============================================================
+# Optional legacy model weights
+# Ignored because current/ and best/ are the active artifact folders.
+# ============================================================
+recognition/model_artifacts/digit_logistic_model.joblib
+recognition/model_artifacts/digit_scaler.joblib
+
+
+# ============================================================
+# Feedback / generated recognition data
+# Add exceptions later if you intentionally want sample feedback data committed.
+# ============================================================
+recognition/data/feedback/
+recognition/data/generated/
+
+
+# ============================================================
+# Excess training logs / generated reports
+# Keeps intentional reports, ignores noisy generated logs.
+# ============================================================
+reports/training_report_*
+reports/*stdout.log
+reports/*stderr.log
+
+
+# ============================================================
+# Audio exports / generated media backups
+# Keep source audio files if the game needs them.
+# Ignore backup/export clutter only.
+# ============================================================
+assets/audio/*backup*
+assets/audio/*temp*
+assets/audio/*export*

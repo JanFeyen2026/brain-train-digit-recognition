@@ -1,0 +1,16 @@
+streamlit
+streamlit-drawable-canvas
+numpy
+pandas
+scikit-learn
+scipy
+pillow
+joblib
+matplotlib
+fastapi
+uvicorn
+requests
+pydantic
+jupyter
+notebook
+ipykernel

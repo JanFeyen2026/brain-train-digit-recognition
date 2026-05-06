@@ -1,0 +1,42 @@
+{
+    "preset_sequence": [
+        "single_best",
+        "focused_mnist_models",
+        "mnist_light_aug",
+        "dataset_no_aug",
+        "sane_big_permutation"
+    ],
+    "results": [
+        {
+            "preset": "single_best",
+            "status": "success",
+            "seconds": 39.33,
+            "error": null
+        },
+        {
+            "preset": "focused_mnist_models",
+            "status": "success",
+            "seconds": 1326.99,
+            "error": null
+        },
+        {
+            "preset": "mnist_light_aug",
+            "status": "success",
+            "seconds": 1343.96,
+            "error": null
+        },
+        {
+            "preset": "dataset_no_aug",
+            "status": "success",
+            "seconds": 2345.98,
+            "error": null
+        },
+        {
+            "preset": "sane_big_permutation",
+            "status": "success",
+            "seconds": 82942.09,
+            "error": null
+        }
+    ],
+    "note": "Each preset promotes its best successful model when it finishes. If a later preset fails, the last successfully promoted model should remain current."
+}

@@ -1,0 +1,542 @@
+{
+    "comparison_name": "combined_digits_28_mlp_grid",
+    "fixed_settings": {
+        "target_image_size": 28,
+        "model_type": "mlp",
+        "vocab_mode": "basic"
+    },
+    "grid_candidates": [
+        {
+            "name": "mnist_only_control",
+            "datasets": [
+                "mnist"
+            ],
+            "max_samples_per_dataset": null,
+            "augmentation": {
+                "name": "aug_off",
+                "enabled": false,
+                "mode": "random",
+                "include_identity": true,
+                "rotation_values": [
+                    -5.0,
+                    0.0,
+                    5.0
+                ],
+                "x_shift_values": [
+                    -0.05,
+                    0.0,
+                    0.05
+                ],
+                "y_shift_values": [
+                    -0.05,
+                    0.0,
+                    0.05
+                ],
+                "scale_values": [
+                    0.95,
+                    1.0,
+                    1.05
+                ],
+                "thickness_values": [
+                    0
+                ],
+                "random_samples_per_image": 2
+            }
+        },
+        {
+            "name": "mnist_plus_usps",
+            "datasets": [
+                "mnist",
+                "usps"
+            ],
+            "max_samples_per_dataset": null,
+            "augmentation": {
+                "name": "aug_off",
+                "enabled": false,
+                "mode": "random",
+                "include_identity": true,
+                "rotation_values": [
+                    -5.0,
+                    0.0,
+                    5.0
+                ],
+                "x_shift_values": [
+                    -0.05,
+                    0.0,
+                    0.05
+                ],
+                "y_shift_values": [
+                    -0.05,
+                    0.0,
+                    0.05
+                ],
+                "scale_values": [
+                    0.95,
+                    1.0,
+                    1.05
+                ],
+                "thickness_values": [
+                    0
+                ],
+                "random_samples_per_image": 2
+            }
+        },
+        {
+            "name": "mnist_plus_sklearn",
+            "datasets": [
+                "mnist",
+                "sklearn_digits"
+            ],
+            "max_samples_per_dataset": null,
+            "augmentation": {
+                "name": "aug_off",
+                "enabled": false,
+                "mode": "random",
+                "include_identity": true,
+                "rotation_values": [
+                    -5.0,
+                    0.0,
+                    5.0
+                ],
+                "x_shift_values": [
+                    -0.05,
+                    0.0,
+                    0.05
+                ],
+                "y_shift_values": [
+                    -0.05,
+                    0.0,
+                    0.05
+                ],
+                "scale_values": [
+                    0.95,
+                    1.0,
+                    1.05
+                ],
+                "thickness_values": [
+                    0
+                ],
+                "random_samples_per_image": 2
+            }
+        },
+        {
+            "name": "mnist_plus_usps_plus_sklearn",
+            "datasets": [
+                "mnist",
+                "usps",
+                "sklearn_digits"
+            ],
+            "max_samples_per_dataset": null,
+            "augmentation": {
+                "name": "aug_off",
+                "enabled": false,
+                "mode": "random",
+                "include_identity": true,
+                "rotation_values": [
+                    -5.0,
+                    0.0,
+                    5.0
+                ],
+                "x_shift_values": [
+                    -0.05,
+                    0.0,
+                    0.05
+                ],
+                "y_shift_values": [
+                    -0.05,
+                    0.0,
+                    0.05
+                ],
+                "scale_values": [
+                    0.95,
+                    1.0,
+                    1.05
+                ],
+                "thickness_values": [
+                    0
+                ],
+                "random_samples_per_image": 2
+            }
+        },
+        {
+            "name": "balanced_10k_all",
+            "datasets": [
+                "mnist",
+                "usps",
+                "sklearn_digits"
+            ],
+            "max_samples_per_dataset": 10000,
+            "augmentation": {
+                "name": "aug_off",
+                "enabled": false,
+                "mode": "random",
+                "include_identity": true,
+                "rotation_values": [
+                    -5.0,
+                    0.0,
+                    5.0
+                ],
+                "x_shift_values": [
+                    -0.05,
+                    0.0,
+                    0.05
+                ],
+                "y_shift_values": [
+                    -0.05,
+                    0.0,
+                    0.05
+                ],
+                "scale_values": [
+                    0.95,
+                    1.0,
+                    1.05
+                ],
+                "thickness_values": [
+                    0
+                ],
+                "random_samples_per_image": 2
+            }
+        },
+        {
+            "name": "balanced_10k_all_random_light",
+            "datasets": [
+                "mnist",
+                "usps",
+                "sklearn_digits"
+            ],
+            "max_samples_per_dataset": 10000,
+            "augmentation": {
+                "name": "random_light",
+                "enabled": true,
+                "mode": "random",
+                "include_identity": true,
+                "rotation_values": [
+                    -5.0,
+                    0.0,
+                    5.0
+                ],
+                "x_shift_values": [
+                    -0.05,
+                    0.0,
+                    0.05
+                ],
+                "y_shift_values": [
+                    -0.05,
+                    0.0,
+                    0.05
+                ],
+                "scale_values": [
+                    0.95,
+                    1.0,
+                    1.05
+                ],
+                "thickness_values": [
+                    0
+                ],
+                "random_samples_per_image": 1
+            }
+        }
+    ],
+    "promotion_info": {
+        "promoted": true,
+        "best_result": {
+            "candidate_name": "mnist_only_control",
+            "datasets": [
+                "mnist"
+            ],
+            "max_samples_per_dataset": null,
+            "target_image_size": 28,
+            "model_type": "mlp",
+            "augmentation_name": "aug_off",
+            "augmentation_enabled": false,
+            "status": "success",
+            "accuracy": 0.9739285714285715,
+            "readiness_status": "STRONG CONFIG",
+            "train_seconds": 40.66,
+            "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_30_2026_20-38-02.txt",
+            "model_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off\\model.joblib",
+            "scaler_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off\\scaler.joblib",
+            "metadata_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off\\metadata.json",
+            "experiment_name": "combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off",
+            "error_message": null
+        },
+        "best_model_path": "<PROJECT_ROOT>\\model_artifacts\\best\\model.joblib",
+        "best_scaler_path": "<PROJECT_ROOT>\\model_artifacts\\best\\scaler.joblib",
+        "best_metadata_path": "<PROJECT_ROOT>\\model_artifacts\\best\\metadata.json",
+        "current_model_path": "<PROJECT_ROOT>\\model_artifacts\\current\\model.joblib",
+        "current_scaler_path": "<PROJECT_ROOT>\\model_artifacts\\current\\scaler.joblib",
+        "current_metadata_path": "<PROJECT_ROOT>\\model_artifacts\\current\\metadata.json"
+    },
+    "results": [
+        {
+            "candidate_name": "mnist_only_control",
+            "datasets": [
+                "mnist"
+            ],
+            "max_samples_per_dataset": null,
+            "target_image_size": 28,
+            "model_type": "mlp",
+            "augmentation_name": "aug_off",
+            "augmentation_enabled": false,
+            "status": "success",
+            "accuracy": 0.9739285714285715,
+            "readiness_status": "STRONG CONFIG",
+            "train_seconds": 40.66,
+            "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_30_2026_20-38-02.txt",
+            "model_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off\\model.joblib",
+            "scaler_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off\\scaler.joblib",
+            "metadata_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off\\metadata.json",
+            "experiment_name": "combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off",
+            "error_message": null
+        },
+        {
+            "candidate_name": "mnist_plus_usps",
+            "datasets": [
+                "mnist",
+                "usps"
+            ],
+            "max_samples_per_dataset": null,
+            "target_image_size": 28,
+            "model_type": "mlp",
+            "augmentation_name": "aug_off",
+            "augmentation_enabled": false,
+            "status": "success",
+            "accuracy": 0.9648802017654476,
+            "readiness_status": "STRONG CONFIG",
+            "train_seconds": 32.6,
+            "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_30_2026_20-38-35.txt",
+            "model_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_usps_28x28_mlp_aug_off\\model.joblib",
+            "scaler_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_usps_28x28_mlp_aug_off\\scaler.joblib",
+            "metadata_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_usps_28x28_mlp_aug_off\\metadata.json",
+            "experiment_name": "combined_digits_28_mlp_grid_mnist_plus_usps_28x28_mlp_aug_off",
+            "error_message": null
+        },
+        {
+            "candidate_name": "mnist_plus_sklearn",
+            "datasets": [
+                "mnist",
+                "sklearn_digits"
+            ],
+            "max_samples_per_dataset": null,
+            "target_image_size": 28,
+            "model_type": "mlp",
+            "augmentation_name": "aug_off",
+            "augmentation_enabled": false,
+            "status": "success",
+            "accuracy": 0.9686629526462396,
+            "readiness_status": "STRONG CONFIG",
+            "train_seconds": 24.78,
+            "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_30_2026_20-39-00.txt",
+            "model_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_sklearn_28x28_mlp_aug_off\\model.joblib",
+            "scaler_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_sklearn_28x28_mlp_aug_off\\scaler.joblib",
+            "metadata_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_sklearn_28x28_mlp_aug_off\\metadata.json",
+            "experiment_name": "combined_digits_28_mlp_grid_mnist_plus_sklearn_28x28_mlp_aug_off",
+            "error_message": null
+        },
+        {
+            "candidate_name": "mnist_plus_usps_plus_sklearn",
+            "datasets": [
+                "mnist",
+                "usps",
+                "sklearn_digits"
+            ],
+            "max_samples_per_dataset": null,
+            "target_image_size": 28,
+            "model_type": "mlp",
+            "augmentation_name": "aug_off",
+            "augmentation_enabled": false,
+            "status": "success",
+            "accuracy": 0.9594919538812504,
+            "readiness_status": "STRONG CONFIG",
+            "train_seconds": 24.83,
+            "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_30_2026_20-39-25.txt",
+            "model_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_usps_plus_sklearn_28x28_mlp_aug_off\\model.joblib",
+            "scaler_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_usps_plus_sklearn_28x28_mlp_aug_off\\scaler.joblib",
+            "metadata_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_usps_plus_sklearn_28x28_mlp_aug_off\\metadata.json",
+            "experiment_name": "combined_digits_28_mlp_grid_mnist_plus_usps_plus_sklearn_28x28_mlp_aug_off",
+            "error_message": null
+        },
+        {
+            "candidate_name": "balanced_10k_all",
+            "datasets": [
+                "mnist",
+                "usps",
+                "sklearn_digits"
+            ],
+            "max_samples_per_dataset": 10000,
+            "target_image_size": 28,
+            "model_type": "mlp",
+            "augmentation_name": "aug_off",
+            "augmentation_enabled": false,
+            "status": "success",
+            "accuracy": 0.9298411945958758,
+            "readiness_status": "READY TO CONTINUE",
+            "train_seconds": 11.3,
+            "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_30_2026_20-39-36.txt",
+            "model_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_balanced_10k_all_28x28_mlp_aug_off\\model.joblib",
+            "scaler_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_balanced_10k_all_28x28_mlp_aug_off\\scaler.joblib",
+            "metadata_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_balanced_10k_all_28x28_mlp_aug_off\\metadata.json",
+            "experiment_name": "combined_digits_28_mlp_grid_balanced_10k_all_28x28_mlp_aug_off",
+            "error_message": null
+        },
+        {
+            "candidate_name": "balanced_10k_all_random_light",
+            "datasets": [
+                "mnist",
+                "usps",
+                "sklearn_digits"
+            ],
+            "max_samples_per_dataset": 10000,
+            "target_image_size": 28,
+            "model_type": "mlp",
+            "augmentation_name": "random_light",
+            "augmentation_enabled": true,
+            "status": "success",
+            "accuracy": 0.7997155724105238,
+            "readiness_status": "NOT READY",
+            "train_seconds": 9.03,
+            "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_30_2026_20-39-45.txt",
+            "model_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_balanced_10k_all_random_light_28x28_mlp_random_light\\model.joblib",
+            "scaler_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_balanced_10k_all_random_light_28x28_mlp_random_light\\scaler.joblib",
+            "metadata_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_balanced_10k_all_random_light_28x28_mlp_random_light\\metadata.json",
+            "experiment_name": "combined_digits_28_mlp_grid_balanced_10k_all_random_light_28x28_mlp_random_light",
+            "error_message": null
+        }
+    ],
+    "results_sorted": [
+        {
+            "candidate_name": "mnist_only_control",
+            "datasets": [
+                "mnist"
+            ],
+            "max_samples_per_dataset": null,
+            "target_image_size": 28,
+            "model_type": "mlp",
+            "augmentation_name": "aug_off",
+            "augmentation_enabled": false,
+            "status": "success",
+            "accuracy": 0.9739285714285715,
+            "readiness_status": "STRONG CONFIG",
+            "train_seconds": 40.66,
+            "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_30_2026_20-38-02.txt",
+            "model_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off\\model.joblib",
+            "scaler_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off\\scaler.joblib",
+            "metadata_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off\\metadata.json",
+            "experiment_name": "combined_digits_28_mlp_grid_mnist_only_control_28x28_mlp_aug_off",
+            "error_message": null
+        },
+        {
+            "candidate_name": "mnist_plus_sklearn",
+            "datasets": [
+                "mnist",
+                "sklearn_digits"
+            ],
+            "max_samples_per_dataset": null,
+            "target_image_size": 28,
+            "model_type": "mlp",
+            "augmentation_name": "aug_off",
+            "augmentation_enabled": false,
+            "status": "success",
+            "accuracy": 0.9686629526462396,
+            "readiness_status": "STRONG CONFIG",
+            "train_seconds": 24.78,
+            "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_30_2026_20-39-00.txt",
+            "model_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_sklearn_28x28_mlp_aug_off\\model.joblib",
+            "scaler_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_sklearn_28x28_mlp_aug_off\\scaler.joblib",
+            "metadata_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_sklearn_28x28_mlp_aug_off\\metadata.json",
+            "experiment_name": "combined_digits_28_mlp_grid_mnist_plus_sklearn_28x28_mlp_aug_off",
+            "error_message": null
+        },
+        {
+            "candidate_name": "mnist_plus_usps",
+            "datasets": [
+                "mnist",
+                "usps"
+            ],
+            "max_samples_per_dataset": null,
+            "target_image_size": 28,
+            "model_type": "mlp",
+            "augmentation_name": "aug_off",
+            "augmentation_enabled": false,
+            "status": "success",
+            "accuracy": 0.9648802017654476,
+            "readiness_status": "STRONG CONFIG",
+            "train_seconds": 32.6,
+            "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_30_2026_20-38-35.txt",
+            "model_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_usps_28x28_mlp_aug_off\\model.joblib",
+            "scaler_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_usps_28x28_mlp_aug_off\\scaler.joblib",
+            "metadata_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_usps_28x28_mlp_aug_off\\metadata.json",
+            "experiment_name": "combined_digits_28_mlp_grid_mnist_plus_usps_28x28_mlp_aug_off",
+            "error_message": null
+        },
+        {
+            "candidate_name": "mnist_plus_usps_plus_sklearn",
+            "datasets": [
+                "mnist",
+                "usps",
+                "sklearn_digits"
+            ],
+            "max_samples_per_dataset": null,
+            "target_image_size": 28,
+            "model_type": "mlp",
+            "augmentation_name": "aug_off",
+            "augmentation_enabled": false,
+            "status": "success",
+            "accuracy": 0.9594919538812504,
+            "readiness_status": "STRONG CONFIG",
+            "train_seconds": 24.83,
+            "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_30_2026_20-39-25.txt",
+            "model_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_usps_plus_sklearn_28x28_mlp_aug_off\\model.joblib",
+            "scaler_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_usps_plus_sklearn_28x28_mlp_aug_off\\scaler.joblib",
+            "metadata_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_mnist_plus_usps_plus_sklearn_28x28_mlp_aug_off\\metadata.json",
+            "experiment_name": "combined_digits_28_mlp_grid_mnist_plus_usps_plus_sklearn_28x28_mlp_aug_off",
+            "error_message": null
+        },
+        {
+            "candidate_name": "balanced_10k_all",
+            "datasets": [
+                "mnist",
+                "usps",
+                "sklearn_digits"
+            ],
+            "max_samples_per_dataset": 10000,
+            "target_image_size": 28,
+            "model_type": "mlp",
+            "augmentation_name": "aug_off",
+            "augmentation_enabled": false,
+            "status": "success",
+            "accuracy": 0.9298411945958758,
+            "readiness_status": "READY TO CONTINUE",
+            "train_seconds": 11.3,
+            "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_30_2026_20-39-36.txt",
+            "model_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_balanced_10k_all_28x28_mlp_aug_off\\model.joblib",
+            "scaler_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_balanced_10k_all_28x28_mlp_aug_off\\scaler.joblib",
+            "metadata_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_balanced_10k_all_28x28_mlp_aug_off\\metadata.json",
+            "experiment_name": "combined_digits_28_mlp_grid_balanced_10k_all_28x28_mlp_aug_off",
+            "error_message": null
+        },
+        {
+            "candidate_name": "balanced_10k_all_random_light",
+            "datasets": [
+                "mnist",
+                "usps",
+                "sklearn_digits"
+            ],
+            "max_samples_per_dataset": 10000,
+            "target_image_size": 28,
+            "model_type": "mlp",
+            "augmentation_name": "random_light",
+            "augmentation_enabled": true,
+            "status": "success",
+            "accuracy": 0.7997155724105238,
+            "readiness_status": "NOT READY",
+            "train_seconds": 9.03,
+            "report_path": "<PROJECT_ROOT>\\reports\\training_report_Apr_30_2026_20-39-45.txt",
+            "model_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_balanced_10k_all_random_light_28x28_mlp_random_light\\model.joblib",
+            "scaler_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_balanced_10k_all_random_light_28x28_mlp_random_light\\scaler.joblib",
+            "metadata_path": "<PROJECT_ROOT>\\model_artifacts\\combined_grid_temp\\combined_digits_28_mlp_grid_balanced_10k_all_random_light_28x28_mlp_random_light\\metadata.json",
+            "experiment_name": "combined_digits_28_mlp_grid_balanced_10k_all_random_light_28x28_mlp_random_light",
+            "error_message": null
+        }
+    ]
+}

@@ -1,0 +1,241 @@
+<div id="js-debug-panel" style="font-family: monospace; font-size: 14px; color: #0056b3; background: #e6f2ff; padding: 6px; border-radius: 4px; border: 1px solid #b8daff; text-align: center; font-weight: bold;">
+    ⚙️ JS Engine: Initializing...
+</div>
+
+<script>
+(() => {
+    /*
+      Browser-side canvas hook for stroke mode.
+
+      Responsibilities:
+      - find the active drawing canvas inside Streamlit's iframe structure
+      - attach pointer listeners to the actual drawing surface
+      - optionally generate lightweight web-audio stroke sound
+      - trigger delayed auto-submit after pointer release
+
+      This file is intentionally the "hack containment zone" for DOM-specific
+      behavior that Streamlit does not expose directly in Python.
+    */
+
+    const debugEl = document.getElementById("js-debug-panel");
+    const setDebug = (msg) => {
+        if (debugEl) {
+            debugEl.innerText = "⚙️ JS Engine: " + msg;
+        }
+    };
+
+    const install = () => {
+        const doc = window.parent.document;
+        if (!doc) return false;
+
+        let target = null;
+
+        // Search through Streamlit iframes to find the canvas that actually
+        // receives pointer events. st_canvas typically creates multiple layers.
+        const iframes = doc.querySelectorAll("iframe");
+        for (const iframe of iframes) {
+            try {
+                const innerDoc = iframe.contentDocument || iframe.contentWindow.document;
+                if (!innerDoc) continue;
+
+                const innerCanvases = innerDoc.querySelectorAll("canvas");
+                if (innerCanvases.length > 0) {
+                    // The top canvas layer usually receives the pointer events.
+                    target = innerCanvases[innerCanvases.length - 1];
+                }
+            } catch (e) {
+                // Ignore iframe access failures and keep scanning.
+            }
+        }
+
+        if (!target) {
+            setDebug("Scanning DOM for drawing layer...");
+            return false;
+        }
+
+        // Avoid double-installing listeners on the same canvas.
+        const installKey = "strokeHooksInstalled___CANVAS_KEY__";
+        if (target.dataset[installKey] === "true") {
+            return true;
+        }
+        target.dataset[installKey] = "true";
+
+        setDebug("Canvas linked! Ready for stroke.");
+
+        let audioCtx = null;
+        let gainNode = null;
+        let osc = null;
+        let filter = null;
+
+        let lastX = null;
+        let lastY = null;
+        let active = false;
+        let debounceTimeout = null;
+
+        const enableAudio = "__ENABLE_AUDIO__" === "true";
+        const baseGain = parseFloat("__BASE_GAIN__");
+
+        const ensureAudio = () => {
+            if (!enableAudio) return false;
+
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (!Ctx) return false;
+                audioCtx = new Ctx();
+            }
+
+            return true;
+        };
+
+        const stopStrokeSound = () => {
+            if (!enableAudio || !audioCtx || !gainNode || !osc) {
+                active = false;
+                lastX = null;
+                lastY = null;
+                return;
+            }
+
+            try {
+                gainNode.gain.cancelScheduledValues(audioCtx.currentTime);
+                gainNode.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.025);
+                osc.stop(audioCtx.currentTime + 0.06);
+            } catch (e) {}
+
+            osc = null;
+            gainNode = null;
+            filter = null;
+            active = false;
+            lastX = null;
+            lastY = null;
+        };
+
+        const startStrokeSound = async (x, y) => {
+            if (!ensureAudio()) return;
+
+            if (audioCtx.state === "suspended") {
+                try { await audioCtx.resume(); } catch (e) {}
+            }
+
+            stopStrokeSound();
+
+            osc = audioCtx.createOscillator();
+            gainNode = audioCtx.createGain();
+            filter = audioCtx.createBiquadFilter();
+
+            osc.type = "sawtooth";
+            osc.frequency.value = 520;
+
+            filter.type = "bandpass";
+            filter.frequency.value = 1100;
+            filter.Q.value = 0.85;
+
+            gainNode.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(baseGain, audioCtx.currentTime + 0.03);
+
+            osc.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.start();
+
+            lastX = x;
+            lastY = y;
+            active = true;
+        };
+
+        const moveStrokeSound = (x, y) => {
+            if (!enableAudio || !active || !audioCtx || !osc || !gainNode || !filter) {
+                return;
+            }
+
+            const dx = lastX === null ? 0 : x - lastX;
+            const dy = lastY === null ? 0 : y - lastY;
+            const speed = Math.sqrt(dx * dx + dy * dy);
+
+            const freq = Math.min(900, 420 + speed * 18);
+            const filt = Math.min(2400, 900 + speed * 35);
+            const gain = Math.min(baseGain * 2.1, (baseGain * 0.55) + speed * 0.0015);
+
+            osc.frequency.setTargetAtTime(freq, audioCtx.currentTime, 0.015);
+            filter.frequency.setTargetAtTime(filt, audioCtx.currentTime, 0.015);
+            gainNode.gain.setTargetAtTime(gain, audioCtx.currentTime, 0.02);
+
+            lastX = x;
+            lastY = y;
+        };
+
+        const getPos = (evt) => {
+            const rect = target.getBoundingClientRect();
+            return {
+                x: evt.clientX - rect.left,
+                y: evt.clientY - rect.top,
+            };
+        };
+
+        const triggerHiddenAutoSubmit = () => {
+            const buttons = doc.querySelectorAll("button");
+
+            buttons.forEach((button) => {
+                if (button.textContent && button.textContent.includes("hidden_auto_submit")) {
+                    button.click();
+                }
+            });
+        };
+
+        const handlePointerUp = () => {
+            stopStrokeSound();
+
+            if (debounceTimeout) {
+                clearTimeout(debounceTimeout);
+            }
+
+            setDebug("Pointer released. 1-second countdown...");
+
+            debounceTimeout = setTimeout(() => {
+                setDebug("Timer finished! Sending to Python...");
+                triggerHiddenAutoSubmit();
+            }, 1000);
+        };
+
+        // Capture phase helps us catch events before React/Streamlit interferes.
+        target.addEventListener("pointerdown", async (evt) => {
+            if (debounceTimeout) {
+                clearTimeout(debounceTimeout);
+            }
+
+            setDebug("Drawing... (Timer paused)");
+            const p = getPos(evt);
+            await startStrokeSound(p.x, p.y);
+        }, true);
+
+        target.addEventListener("pointermove", (evt) => {
+            if (!active) return;
+
+            if (debounceTimeout) {
+                clearTimeout(debounceTimeout);
+            }
+
+            setDebug("Drawing... (Timer paused)");
+            const p = getPos(evt);
+            moveStrokeSound(p.x, p.y);
+        }, true);
+
+        target.addEventListener("pointerup", handlePointerUp, true);
+        target.addEventListener("pointercancel", handlePointerUp, true);
+        target.addEventListener("pointerleave", () => {
+            if (active) {
+                handlePointerUp();
+            }
+        }, true);
+
+        return true;
+    };
+
+    // Keep scanning until Streamlit has actually mounted the relevant iframe/canvas.
+    const intervalId = setInterval(() => {
+        if (install()) {
+            clearInterval(intervalId);
+        }
+    }, 250);
+})();
+</script>
