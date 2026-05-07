@@ -22,6 +22,16 @@ from pathlib import Path
 
 import joblib
 import numpy as np
+
+# Needed for Streamlit Community Cloud deployment.
+# When Streamlit runs a file inside game/, it may not automatically see
+# the project root, so this adds the root folder to Python's import path.
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 import streamlit as st
 
 from recognition.core.config import ModelConfig
